@@ -1,30 +1,55 @@
 {
   "expo": {
-    "name": "echolink-temp",
-    "slug": "echolink-temp",
+    "name": "EchoLink",
+    "slug": "echolink",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
+    "scheme": "echolink",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0A0A0F"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.echolink.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "EchoLink needs microphone access for push-to-talk voice communication",
+        "NSLocationWhenInUseUsageDescription": "EchoLink uses your location for Quiet Zone features",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "EchoLink uses background location for Quiet Zone auto-silence"
+      }
     },
     "android": {
+      "package": "com.echolink.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0A0A0F"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "permissions": [
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "VIBRATE"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "EchoLink uses background location for Quiet Zone features"
+        }
+      ]
+    ]
   }
 }
